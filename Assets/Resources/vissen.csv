@@ -1,0 +1,31 @@
+id|naam|zeldzaamheid|lengteMin|lengteMax|gewichtMin|gewichtMax|waarde|moeilijkheid|kans|zones|kleur1|kleur2|vorm|beschrijving
+1|Sand Goby|Common|4|10|0.005|0.03|10|6|100.0|HOME;HARB|#c9b38a|#efe3c8|fusiform|Tiny bottom-dweller that hides in the sand of the Home lagoon.
+2|Silver Sprat|Common|8|16|0.01|0.04|10|7|140.0|OPEN;HOME;HARB;DUCK|#7f9aab|#eef2f4|slim|Small silver schooling fish; the food of almost everything else.
+3|Atlantic Mackerel|Common|25|45|0.3|1.2|13|16|120.0|OPEN;HARB;LIGHT|#2f6b5e|#e6ece6|fusiform|Fast, striped open-water fish that bites on almost anything.
+5|Common Bream|Common|25|50|0.4|2.5|13|17|100.0|HOME;HARB|#9a8a5a|#d8cfa8|compressed|Tall, bronze bottom-feeder that cruises the lagoon in slow groups.
+8|Blue Tang|Common|15|30|0.2|0.6|12|13|100.0|REEF;TREASURE|#2e5fb5|#3a6ec4|compressed|Bright blue reef fish with a yellow tail.
+9|Sergeant Major|Common|10|20|0.05|0.2|11|9|100.0|REEF;HARB;TREASURE|#d9cf5a|#f1f0e0|compressed|Yellow-and-black banded little fish that defends its patch of reef.
+11|Green Wrasse|Common|15|35|0.1|0.8|12|13|100.0|KELP;REEF|#3f8a5a|#cfe3b0|fusiform|Green, slightly speckled wrasse that pecks at the kelp.
+12|Pollock|Common|40|80|0.8|5.0|14|20|100.0|OPEN;LIGHT;DEEP;WRECK|#4a5a3a|#d9dccb|fusiform|Olive cod relative that hunts along the lighthouse cliffs.
+22|Atlantic Herring|Common|20|40|0.1|0.6|12|12|130.0|OPEN;DUCK|#3e5f80|#e9eef2|fusiform|Blue-backed herring that travels in huge schools.
+25|Shore Rockling|Common|15|30|0.05|0.3|11|10|100.0|KELP;LIGHT;WRECK|#6a4e36|#c8ae8a|eel|Slender brown rockling with three whiskers on its snout.
+27|Painted Comber|Common|15|30|0.1|0.4|11|11|100.0|KELP;REEF|#b07a50|#5a7ab0|fusiform|Small bass with dark bands and a blue belly patch.
+36|Seaweed Pipefish|Common|15|35|0.005|0.02|10|5|100.0|KELP;HOME|#7a8a40|#c8c890|pipefish|Stick-thin relative of the seahorse that hides between seaweed.
+37|Atlantic Cod|Uncommon|50|120|2|20|41|33|45.0|OPEN;LIGHT;DEEP|#7a7448|#e6e2cc|fusiform|Big-headed, speckled cod: the classic North Atlantic catch.
+42|Green Moray|Uncommon|80|180|2|15|41|32|45.0|KELP;LIGHT;WRECK|#4a7a3a|#6a9a4a|eel|Thick green eel that lives in holes and shows its teeth.
+43|Bonito|Uncommon|45|80|2|8|39|30|45.0|OPEN;DUCK|#2e4a6a|#e8ecf0|fusiform|Small tuna with dark diagonal stripes on its back.
+44|Southern Stingray|Uncommon|60|150|10|80|43|35|45.0|HOME;HARB|#8a7a60|#f0ece4|ray|Diamond-shaped ray that glides over the sand of the lagoon.
+47|Parrotfish|Uncommon|30|70|1|7|37|28|45.0|REEF;TREASURE|#2ab0a0|#f0a0b8|fusiform|Turquoise-and-pink reef grazer with a parrot beak; makes sand from coral.
+50|John Dory|Uncommon|30|60|0.5|3|32|22|45.0|LIGHT;OPEN;DEEP|#8a8a6a|#d8d8c0|deep|Paper-thin, olive fish with a dark 'thumbprint' spot and long dorsal spines.
+56|Conger Eel|Uncommon|80|200|2|25|42|34|45.0|WRECK;HARB;KELP;DEEP|#5a6068|#c8ccd0|eel|Big grey eel that lives inside wrecks and dock foundations.
+59|Picasso Triggerfish|Uncommon|20|30|0.3|0.7|43|19|45.0|REEF;TREASURE|#d8cfb8|#f2ede0|diamond|Triggerfish painted with blue, yellow and black lines like modern art.
+68|Mahi-mahi|Rare|60|140|4|20|99|45|15.0|OPEN;DUCK|#2a9a7a|#f0d040|mahi|Neon green-gold-blue fish with a tall blunt forehead and a dorsal fin along its whole back.
+76|Atlantic Wolffish|Rare|60|120|3|20|97|44|15.0|KELP;WRECK;LIGHT|#5a6a7a|#b8c4cc|eel|Grey-blue fish with a massive head and crushing tusks.
+80|Monkfish|Rare|50|120|3|30|100|46|15.0|DEEP;WRECK;LIGHT|#6a5a48|#c8b8a0|angler|Flat, wide-mouthed angler with a fleshy lure on its head.
+89|Viperfish|Rare|20|35|0.05|0.2|83|37|15.0|DEEP;ABYSS|#2a2a3a|#3a3a50|slim|Deep-sea fish with fangs too big to fit in its mouth.
+90|Silver Hatchetfish|Rare|3|8|0.005|0.02|77|33|15.0|DEEP;ABYSS|#b8c4d0|#e8eef4|hatchet|Tiny, mirror-silver deep-sea fish shaped like an axe blade, with glowing belly lights.
+91|Lightfish|Epic|30|55|0.5|2.5|272|57|5.0|LIGHT|#f0ece0|#fffaf0|fusiform|Teun's 'Lichtvis': a pale fish whose fins glow like the lighthouse lamp. Quest fish (Q5).
+97|Gulper Eel|Epic|50|100|0.5|2|264|56|5.0|DEEP;ABYSS|#1a1a22|#2a2a34|gulper|Black deep-sea eel that is mostly mouth, with a glowing tail tip.
+103|Grotto Glassfish|Epic|20|40|0.2|0.8|248|53|5.0|GROTTO|#b8f0f0|#e0ffff|fusiform|Transparent fish from Teun's pool; you can see its glowing skeleton.
+115|Zilverkoning|Legendary|120|180|30|70|1200|72|1.2|GROTTO|#d8e0e8|#ffffff|fusiform|Teun's legend: a gleaming silver king-fish with a crown of fin rays. Final quest fish (Q7).
+118|Celestial Moonray|Mythical|200|400|100|400|3360|96|0.25|ABYSS;OPEN|#141c48|#2a2a60|ray|Night-blue ray sprinkled with glowing stars; appears on clear nights.
