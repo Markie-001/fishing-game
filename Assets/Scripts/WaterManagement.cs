@@ -18,7 +18,7 @@ public class WaterManagement : MonoBehaviour
             Debug.Log("Instace already exist, destroying object");
             Destroy(this);
         }
-    } 
+    }
     private void Update()
     {
         offset += Time.deltaTime * speed;
