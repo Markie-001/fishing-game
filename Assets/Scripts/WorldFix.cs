@@ -6,7 +6,7 @@ public static class WorldFix
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Fix()
     {
-        RenderSettings.ambientMode = AmbientMode.Trilinear;
+        RenderSettings.ambientMode = AmbientMode.Trilight;
         RenderSettings.ambientSkyColor = new Color(0.6f, 0.7f, 0.8f);
         RenderSettings.ambientEquatorColor = new Color(0.5f, 0.55f, 0.6f);
         RenderSettings.ambientGroundColor = new Color(0.3f, 0.3f, 0.3f);
