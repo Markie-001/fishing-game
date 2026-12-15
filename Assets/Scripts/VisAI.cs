@@ -7,7 +7,6 @@ public class VisAI : MonoBehaviour
     public vishengel hengel;
     public float lokAfstand = 3f;
 
-    public static int gevangenVissen = 0;
     static VisAI bijtendeVis;
 
     Vector3 start, doel;
@@ -75,8 +74,8 @@ public class VisAI : MonoBehaviour
     {
         if (!hengel.inWater)
         {
-            gevangenVissen++;
-            Debug.Log("Gevangen! Je hebt nu " + gevangenVissen + " vissen.");
+            GameState.AddFish();
+            Debug.Log("Gevangen! Je hebt nu " + GameState.Fish + " vissen.");
             bijtendeVis = null;
             Destroy(gameObject);
         }
