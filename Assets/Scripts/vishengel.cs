@@ -13,6 +13,8 @@ public class vishengel : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.Paused || Merchant.UIOpen) return;
+
 
         if (Mouse.current.leftButton.wasPressedThisFrame && !inWater)
         {
@@ -29,7 +31,9 @@ public class vishengel : MonoBehaviour
         if (!trektTerug) return;
 
         dobber.isKinematic = true;
-        float stap = terugSnelheid * Time.deltaTime;
+        float snelheid = terugSnelheid;
+        if (GameState.Owns("Sterke lijn")) snelheid = terugSnelheid * 1.5f;
+        float stap = snelheid * Time.deltaTime;
         dobber.position = Vector3.MoveTowards(dobber.position, hengelTip.position, stap);
 
         if (Vector3.Distance(dobber.position, hengelTip.position) < 0.4f)

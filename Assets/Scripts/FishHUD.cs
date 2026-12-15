@@ -6,6 +6,15 @@ public class FishHUD : MonoBehaviour
     static readonly Color teal = new Color(0.25f, 0.85f, 0.8f);
     static readonly Color gold = new Color(1f, 0.8f, 0.25f);
 
+    static string message = "";
+    static float messageUntil;
+
+    public static void Show(string text)
+    {
+        message = text;
+        messageUntil = Time.time + 2.5f;
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Create()
     {
@@ -23,6 +32,16 @@ public class FishHUD : MonoBehaviour
 
         DrawStat(new Rect(x, margin, w, h), "VISSEN", GameState.Fish.ToString(), teal, s);
         DrawStat(new Rect(x, margin + h + 12 * s, w, h), "GELD", "€ " + GameState.Money, gold, s);
+
+        if (Time.time < messageUntil) DrawMessage(s);
+    }
+
+    void DrawMessage(float s)
+    {
+        Rect r = new Rect(Screen.width * 0.5f - 280 * s, 90 * s, 560 * s, 64 * s);
+        UiKit.Fill(r, panel);
+        UiKit.Fill(new Rect(r.x, r.y, 8 * s, r.height), gold);
+        GUI.Label(r, message, UiKit.Label(Mathf.RoundToInt(30 * s), Color.white, TextAnchor.MiddleCenter, true));
     }
 
     void DrawStat(Rect r, string title, string value, Color accent, float s)

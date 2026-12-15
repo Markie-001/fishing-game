@@ -10,7 +10,7 @@ public class VisAI : MonoBehaviour
     static VisAI bijtendeVis;
 
     Vector3 start, doel;
-    bool gevangen;
+    public bool gevangen;
 
     void Start()
     {
@@ -35,7 +35,7 @@ public class VisAI : MonoBehaviour
         if (aasLigtStil && bijtendeVis == null && Vector3.Distance(transform.position, aas) > 15f)
             KomNaarAas(aas);
 
-        if (aasLigtStil && Vector3.Distance(transform.position, aas) < lokAfstand
+        if (aasLigtStil && Vector3.Distance(transform.position, aas) < LokAfstand()
             && (bijtendeVis == null || bijtendeVis == this))
         {
             bijtendeVis = this;
@@ -53,11 +53,17 @@ public class VisAI : MonoBehaviour
         transform.GetChild(0).localRotation = Quaternion.Euler(0, Mathf.Sin(Time.time * 10f) * 12f, 0);
     }
 
+    float LokAfstand()
+    {
+        if (GameState.Owns("Bamboe hengel")) return lokAfstand + 2f;
+        return lokAfstand;
+    }
+
     void KomNaarAas(Vector3 aas)
     {
         Vector3 weg = aas - hengel.hengelTip.position;
         weg.y = 0;
-        start = aas + weg.normalized * (lokAfstand - 0.5f);
+        start = aas + weg.normalized * (LokAfstand() - 0.5f);
         transform.position = start;
         bijtendeVis = this;
     }
@@ -67,7 +73,7 @@ public class VisAI : MonoBehaviour
         gevangen = true;
         transform.SetParent(hengel.dobber.transform);
         transform.position = hengel.dobber.position + Vector3.down * 0.25f;
-        Debug.Log("Beet! Hold right click to reel it in.");
+        FishHUD.Show("Beet! Houd rechtermuisknop ingedrukt");
     }
 
     void AanDeHaak()
@@ -75,6 +81,7 @@ public class VisAI : MonoBehaviour
         if (!hengel.inWater)
         {
             GameState.AddFish();
+            FishHUD.Show("Vis gevangen!  +1");
             Debug.Log("Gevangen! Je hebt nu " + GameState.Fish + " vissen.");
             bijtendeVis = null;
             Destroy(gameObject);
