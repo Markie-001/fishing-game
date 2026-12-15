@@ -67,12 +67,12 @@ public class BoatController : MonoBehaviour
 
     void Sail()
     {
-        // W and S push the boat
-        if (Keyboard.current.wKey.isPressed)
+        // W and S push the boat, but not onto land
+        if (Keyboard.current.wKey.isPressed && !IsLand(transform.position + BoatFront() * 5))
         {
             rb.AddForce(BoatFront() * enginePower, ForceMode.Acceleration);
         }
-        if (Keyboard.current.sKey.isPressed)
+        if (Keyboard.current.sKey.isPressed && !IsLand(transform.position - BoatFront() * 9))
         {
             rb.AddForce(-BoatFront() * enginePower, ForceMode.Acceleration);
         }
@@ -138,6 +138,16 @@ public class BoatController : MonoBehaviour
     Vector3 BoatFront()
     {
         return -boat.up;
+    }
+
+    bool IsLand(Vector3 spot)
+    {
+        RaycastHit hit;
+        if (Physics.Raycast(spot + Vector3.up * 20, Vector3.down, out hit, 40))
+        {
+            return hit.point.y > 0;
+        }
+        return false;
     }
 
     // Shows text on the screen
