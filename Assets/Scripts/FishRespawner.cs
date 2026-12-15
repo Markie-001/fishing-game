@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class FishRespawner : MonoBehaviour
 {
     public int extraSpots = 40;

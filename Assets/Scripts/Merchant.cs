@@ -146,24 +146,19 @@ public class Merchant : MonoBehaviour
     void DrawFishBuyer(Rect win, GUIStyle button, float s, ref float y)
     {
         float w = win.width - 60 * s;
+
+        GUIStyle list = UiKit.Label(Mathf.RoundToInt(22 * s), muted, TextAnchor.UpperLeft, false);
+        list.wordWrap = true;
+        GUI.Label(new Rect(win.x + 30 * s, y, w, 70 * s), GameState.Summary(), list);
+        y += 80 * s;
+
         GUI.enabled = GameState.Fish > 0;
-
-        if (GUI.Button(new Rect(win.x + 30 * s, y, w, 62 * s), "Verkoop 1 vis  (+€ " + GameState.FishValue + ")", button))
+        if (GUI.Button(new Rect(win.x + 30 * s, y, w, 62 * s), "Verkoop alle vissen  (+\u20AC " + GameState.FishWorth + ")", button))
         {
-            int gain = GameState.SellFish(1);
-            message = "Verkocht voor € " + gain + ".";
-        }
-        y += 74 * s;
-
-        int total = GameState.Fish * GameState.FishValue;
-        if (GUI.Button(new Rect(win.x + 30 * s, y, w, 62 * s), "Verkoop alle vissen  (+€ " + total + ")", button))
-        {
-            int gain = GameState.SellFish(GameState.Fish);
-            message = "Verkocht voor € " + gain + ".";
+            int gain = GameState.SellAllFish();
+            message = "Verkocht voor \u20AC " + gain + ".";
         }
         GUI.enabled = true;
-
-        if (GameState.Fish == 0 && message == "") message = "Je hebt geen vissen om te verkopen.";
     }
 
     void DrawShop(Rect win, GUIStyle button, float s, ref float y)

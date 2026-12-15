@@ -4,36 +4,57 @@ using UnityEngine;
 
 public static class GameState
 {
-    public const int FishValue = 10;
-
     public static int Fish { get; private set; }
+    public static int FishWorth { get; private set; }
     public static int Money { get; private set; }
     public static event Action Changed;
 
     static readonly HashSet<string> owned = new HashSet<string>();
+    static readonly Dictionary<string, int> caught = new Dictionary<string, int>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reset()
     {
         Fish = 0;
+        FishWorth = 0;
         Money = 0;
         owned.Clear();
+        caught.Clear();
         Changed = null;
     }
 
-    public static void AddFish()
+    public static void AddFish(string name, int value)
     {
         Fish++;
+        FishWorth += value;
+
+        if (caught.ContainsKey(name)) caught[name]++;
+        else caught[name] = 1;
+
         Changed?.Invoke();
     }
 
-    public static int SellFish(int amount)
+    public static int SellAllFish()
     {
-        int sold = Mathf.Clamp(amount, 0, Fish);
-        Fish -= sold;
-        Money += sold * FishValue;
+        int gain = FishWorth;
+        Money += gain;
+        Fish = 0;
+        FishWorth = 0;
+        caught.Clear();
         Changed?.Invoke();
-        return sold * FishValue;
+        return gain;
+    }
+
+    public static string Summary()
+    {
+        if (caught.Count == 0) return "Je hebt geen vissen.";
+
+        string text = "";
+        foreach (KeyValuePair<string, int> pair in caught)
+        {
+            text += pair.Key + " x" + pair.Value + "    ";
+        }
+        return text;
     }
 
     public static bool Owns(string item)

@@ -6,6 +6,9 @@ public class VisAI : MonoBehaviour
     public float snelheid = 2f;
     public vishengel hengel;
     public float lokAfstand = 3f;
+    public string soortNaam = "";
+    public string zeldzaamheid = "";
+    public int waarde;
 
     static VisAI bijtendeVis;
 
@@ -17,7 +20,19 @@ public class VisAI : MonoBehaviour
         start = transform.position;
         start.y = 0.25f;
         bijtendeVis = null;
+        KiesSoort();
         KiesNieuwDoel();
+    }
+
+    void KiesSoort()
+    {
+        if (soortNaam != "") return;
+
+        FishType soort = FishTypes.RandomType();
+        soortNaam = soort.name;
+        zeldzaamheid = soort.rarity;
+        waarde = soort.value;
+        transform.localScale *= soort.size;
     }
 
     void KiesNieuwDoel()
@@ -80,8 +95,8 @@ public class VisAI : MonoBehaviour
     {
         if (!hengel.inWater)
         {
-            GameState.AddFish();
-            FishHUD.Show("Vis gevangen!  +1");
+            GameState.AddFish(soortNaam, waarde);
+            FishHUD.Show(soortNaam + " (" + zeldzaamheid + ")  waarde \u20ac" + waarde);
             Debug.Log("Gevangen! Je hebt nu " + GameState.Fish + " vissen.");
             bijtendeVis = null;
             Destroy(gameObject);
