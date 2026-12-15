@@ -11,10 +11,18 @@ public class vishengel : MonoBehaviour
     public float terugSnelheid = 6f;
     public bool inWater, trektTerug;
 
+    void Start()
+    {
+        Collider dobberCollider = dobber.GetComponent<Collider>();
+        foreach (Collider c in transform.root.GetComponentsInChildren<Collider>())
+        {
+            if (c != dobberCollider) Physics.IgnoreCollision(dobberCollider, c);
+        }
+    }
+
     void Update()
     {
         if (PauseMenu.Paused || Merchant.UIOpen) return;
-
 
         if (Mouse.current.leftButton.wasPressedThisFrame && !inWater)
         {
