@@ -34,6 +34,8 @@ public class BoatController : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.Paused) return;
+
         if (Keyboard.current.eKey.wasPressedThisFrame && !Merchant.UIOpen)
         {
             if (riding)

@@ -23,7 +23,9 @@ public class Merchant : MonoBehaviour
     public float talkDistance = 3.5f;
 
     static Merchant current;
+    static int closeFrame = -1;
     public static bool UIOpen { get { return current != null; } }
+    public static bool JustClosed { get { return closeFrame == Time.frameCount; } }
 
     static readonly Color panel = new Color(0.06f, 0.1f, 0.18f, 0.95f);
     static readonly Color bar = new Color(0.12f, 0.2f, 0.32f);
@@ -80,6 +82,7 @@ public class Merchant : MonoBehaviour
     void Close()
     {
         current = null;
+        closeFrame = Time.frameCount;
         if (controller != null) controller.enabled = true;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
