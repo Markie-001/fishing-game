@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Part 1 (VisAI) + Part 3 (Happen) from lesson 4
 public class VisAI : MonoBehaviour
 {
     public float bereik = 5f;
@@ -31,15 +32,15 @@ public class VisAI : MonoBehaviour
     {
         if (gevangen) { AanDeHaak(); return; }
 
-        // You and the bait, at the same height as the fish
-        Vector3 speler = new Vector3(hengel.hengelTip.position.x, start.y, hengel.hengelTip.position.z);
+        // Where is the bait? (at the same height as the fish)
         Vector3 aas = new Vector3(hengel.dobber.position.x, start.y, hengel.dobber.position.z);
+        bool aasLigtStil = hengel.inWater && !hengel.trektTerug && hengel.dobber.isKinematic;
 
-        // 1. Too far from you? Move to the water near you
-        if (Vector3.Distance(start, speler) > 25f) Verhuis(speler);
+        // 1. Bait landed far away from all fish? This fish swims in from behind the bobber
+        if (aasLigtStil && bijtendeVis == null && Vector3.Distance(transform.position, aas) > 15f)
+            KomNaarAas(aas);
 
         // 2. Bait lies still AND is close AND no other fish is going for it
-        bool aasLigtStil = hengel.inWater && !hengel.trektTerug && hengel.dobber.isKinematic;
         if (aasLigtStil && Vector3.Distance(transform.position, aas) < lokAfstand
             && (bijtendeVis == null || bijtendeVis == this))
         {
@@ -57,6 +58,16 @@ public class VisAI : MonoBehaviour
         transform.LookAt(doel);
         transform.position = Vector3.MoveTowards(transform.position, doel, snelheid * Time.deltaTime);
         transform.GetChild(0).localRotation = Quaternion.Euler(0, Mathf.Sin(Time.time * 10f) * 12f, 0);
+    }
+
+    // Put the fish a bit behind the bobber (seen from you), so it can swim to it
+    void KomNaarAas(Vector3 aas)
+    {
+        Vector3 weg = aas - hengel.hengelTip.position;   // direction from you to the bobber
+        weg.y = 0;
+        start = aas + weg.normalized * (lokAfstand - 0.5f);
+        transform.position = start;
+        bijtendeVis = this;
     }
 
     // Bite! The fish hangs on the bobber
@@ -83,20 +94,6 @@ public class VisAI : MonoBehaviour
             Vector3 d = hengel.dobber.position;
             d.y = 0.3f + Mathf.Sin(Time.time * 15f) * 0.08f;
             hengel.dobber.position = d;
-        }
-    }
-
-    // Jump to a random spot 8 to 15 meters from you
-    void Verhuis(Vector3 speler)
-    {
-        Vector3 plek = speler + Quaternion.Euler(0, Random.Range(0f, 360f), 0) * Vector3.forward * Random.Range(8f, 15f);
-
-        // Ray down from the sky: hits nothing above the water? Then it's water
-        if (!Physics.Raycast(plek + Vector3.up * 30, Vector3.down, 30))
-        {
-            start = plek;
-            transform.position = plek;
-            KiesNieuwDoel();
         }
     }
 }
