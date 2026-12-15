@@ -13,6 +13,8 @@ public class VisAI : MonoBehaviour
     static VisAI bijtendeVis;
 
     Vector3 start, doel;
+    Transform model;
+    Quaternion modelRotatie;
     public bool gevangen;
 
     void Start()
@@ -21,6 +23,7 @@ public class VisAI : MonoBehaviour
         start.y = 0.25f;
         bijtendeVis = null;
         KiesSoort();
+        ZetModel();
         KiesNieuwDoel();
     }
 
@@ -33,6 +36,38 @@ public class VisAI : MonoBehaviour
         zeldzaamheid = soort.rarity;
         waarde = soort.value;
         transform.localScale *= soort.size;
+    }
+
+    void ZetModel()
+    {
+        model = transform.GetChild(0);
+        modelRotatie = model.localRotation;
+
+        GameObject voorbeeld = FishModels.Get(soortNaam);
+        if (voorbeeld == null) return;
+
+        Transform nieuw = Instantiate(voorbeeld).transform;
+        nieuw.SetParent(transform, false);
+        nieuw.localPosition = Vector3.zero;
+
+        Renderer[] delen = nieuw.GetComponentsInChildren<Renderer>();
+        if (delen.Length == 0) { Destroy(nieuw.gameObject); return; }
+
+        Bounds grens = delen[0].bounds;
+        foreach (Renderer r in delen) grens.Encapsulate(r.bounds);
+
+        float lengte = Mathf.Max(grens.size.x, grens.size.z);
+        float schaal = 1.2f / lengte / transform.localScale.x;
+        nieuw.localScale = Vector3.one * schaal;
+
+        grens = delen[0].bounds;
+        foreach (Renderer r in delen) grens.Encapsulate(r.bounds);
+        nieuw.position += transform.position - grens.center;
+
+        model.gameObject.SetActive(false);
+        Destroy(model.gameObject);
+        model = nieuw;
+        modelRotatie = nieuw.localRotation;
     }
 
     void KiesNieuwDoel()
@@ -65,7 +100,7 @@ public class VisAI : MonoBehaviour
 
         transform.LookAt(doel);
         transform.position = Vector3.MoveTowards(transform.position, doel, snelheid * Time.deltaTime);
-        transform.GetChild(0).localRotation = Quaternion.Euler(0, Mathf.Sin(Time.time * 10f) * 12f, 0);
+        model.localRotation = modelRotatie * Quaternion.Euler(0, Mathf.Sin(Time.time * 10f) * 12f, 0);
     }
 
     float LokAfstand()
