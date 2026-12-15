@@ -97,7 +97,6 @@ public class VisAI : MonoBehaviour
         {
             GameState.AddFish(soortNaam, waarde);
             FishHUD.Show(soortNaam + " (" + zeldzaamheid + ")  waarde \u20ac" + waarde);
-            Debug.Log("Gevangen! Je hebt nu " + GameState.Fish + " vissen.");
             bijtendeVis = null;
             Destroy(gameObject);
         }
